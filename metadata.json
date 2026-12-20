@@ -1,0 +1,10 @@
+{
+  "name": "LIVOXY ",
+  "description": "LIVOXY Personal Operating System — Offline-first tasks, habits, goals, study, adaptive fitness, health, quad-domain progression, and confirmation-gated AI intelligence.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

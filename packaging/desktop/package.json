@@ -1,0 +1,63 @@
+{
+  "name": "livoxy-desktop",
+  "version": "2.2.0",
+  "description": "LIVOXY Personal Operating System — Windows Desktop App",
+  "author": "LIVOXY",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "prepare-assets": "node prepare-desktop.mjs",
+    "start": "node prepare-desktop.mjs && electron .",
+    "build:win": "node prepare-desktop.mjs && electron-builder --win nsis portable --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "^35.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "app.livoxy.desktop",
+    "productName": "LIVOXY",
+    "copyright": "Copyright © LIVOXY",
+    "publish": null,
+    "npmRebuild": false,
+    "buildDependenciesFromSource": false,
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.cjs",
+      "preload.cjs",
+      "app-config.json",
+      "dist/**/*",
+      "assets/icon.png"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "build/icon.png",
+      "forceCodeSigning": false,
+      "verifyUpdateCodeSignature": false
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "LIVOXY",
+      "artifactName": "LIVOXY-Setup-${version}.exe"
+    },
+    "portable": {
+      "artifactName": "LIVOXY-Portable-${version}.exe"
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "appId": "app.livoxy.personalos",
+  "appName": "LIVOXY",
+  "webDir": "../../dist",
+  "backgroundColor": "#090E1A",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https"
+  }
+}

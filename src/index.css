@@ -1,0 +1,670 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+    /* Flagship Material Geometry & Optical Defaults */
+    --radius-card: 1.5rem;
+    --radius-control: 0.9rem;
+    --glass-depth: 0.78;
+    --glass-blur: 28px;
+    --glass-saturate: 185%;
+    --surface-rgb: 255, 255, 255;
+    --subtle-rgb: 241, 245, 249;
+
+    /* Light Mode Neutral Surfaces (crisp editorial clarity + refractive Liquid Glass) */
+    --bg-canvas: #eef2f8;
+    --bg-surface: rgba(255, 255, 255, 0.78);
+    --bg-surface-solid: #ffffff;
+    --bg-subtle: rgba(241, 245, 249, 0.78);
+    --bg-elevated: rgba(255, 255, 255, 0.92);
+    --border-hairline: rgba(15, 23, 42, 0.08);
+    --border-strong: rgba(15, 23, 42, 0.16);
+    --specular-top: rgba(255, 255, 255, 0.96);
+    --specular-bottom: rgba(255, 255, 255, 0.48);
+    --specular-rim: rgba(255, 255, 255, 0.65);
+    --text-primary: #0a1120;
+    --text-secondary: #3f4f66;
+    --text-muted: #5e7088;
+
+    /* Default Preset: Balance (Liquid Cobalt) */
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: rgba(37, 99, 235, 0.11);
+    --accent-border: rgba(37, 99, 235, 0.28);
+    --accent-fg: #ffffff;
+    --tint-surface-rgb: 238, 245, 255;
+    --spot-color: rgba(37, 99, 235, 0.09);
+    --ambient-1: rgba(37, 99, 235, 0.14);
+    --ambient-2: rgba(56, 189, 248, 0.11);
+
+    /* Semantic Status Colors */
+    --success: #16a34a;
+    --warning: #d97706;
+    --danger: #dc2626;
+    --status-success: #16a34a;
+    --status-warning: #d97706;
+    --status-danger: #dc2626;
+    --status-info: #0284c7;
+
+    /* Spatial Density Defaults (Comfortable) */
+    --card-pad: 1.35rem;
+    --section-gap: 1.5rem;
+    --row-min-h: 3rem;
+
+    /* Flagship Multi-Layer Soft Depth Shadows */
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.035), 0 12px 34px -10px rgba(15, 23, 42, 0.075);
+    --shadow-card-hover: 0 4px 10px rgba(15, 23, 42, 0.055), 0 20px 44px -12px rgba(15, 23, 42, 0.12);
+    --shadow-float: 0 24px 60px -14px rgba(15, 23, 42, 0.22), 0 4px 16px rgba(15, 23, 42, 0.08);
+  }
+
+  .dark {
+    --surface-rgb: 14, 21, 36;
+    --subtle-rgb: 24, 34, 54;
+    --bg-canvas: #050912;
+    --bg-surface: rgba(14, 21, 36, 0.72);
+    --bg-surface-solid: #0d1526;
+    --bg-subtle: rgba(24, 34, 54, 0.68);
+    --bg-elevated: rgba(18, 28, 46, 0.86);
+    --border-hairline: rgba(255, 255, 255, 0.09);
+    --border-strong: rgba(255, 255, 255, 0.19);
+    --specular-top: rgba(255, 255, 255, 0.14);
+    --specular-bottom: rgba(255, 255, 255, 0.04);
+    --specular-rim: rgba(255, 255, 255, 0.09);
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45), 0 16px 38px -10px rgba(0, 0, 0, 0.54);
+    --shadow-card-hover: 0 6px 16px rgba(0, 0, 0, 0.5), 0 26px 56px -12px rgba(0, 0, 0, 0.66);
+    --shadow-float: 0 28px 70px -14px rgba(0, 0, 0, 0.78), 0 8px 20px rgba(0, 0, 0, 0.52);
+  }
+
+  /* ==================== THEME 1: BALANCE (Glacial Cobalt Glass · Plus Jakarta Sans) ==================== */
+  [data-preset="balance"] {
+    --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    --display-tracking: -0.024em;
+    --display-font-settings: normal;
+    --bg-canvas: #ebf1fa;
+    --canvas-mesh:
+      radial-gradient(64% 52% at 88% 4%, rgba(56, 189, 248, 0.22) 0%, transparent 66%),
+      radial-gradient(56% 48% at 10% 18%, rgba(37, 99, 235, 0.14) 0%, transparent 68%),
+      radial-gradient(52% 46% at 62% 96%, rgba(99, 102, 241, 0.09) 0%, transparent 72%);
+    --surface-rgb: 252, 254, 255;
+    --subtle-rgb: 235, 243, 254;
+    --tint-surface-rgb: 231, 242, 255;
+    --border-hairline: rgba(18, 44, 92, 0.09);
+    --border-strong: rgba(37, 99, 235, 0.24);
+    --specular-top: rgba(255, 255, 255, 0.98);
+    --specular-bottom: rgba(186, 230, 253, 0.42);
+    --surface-edge-glow: rgba(56, 189, 248, 0.16);
+    --accent: #2563eb;
+    --accent-hover: #1d4ed8;
+    --accent-soft: rgba(37, 99, 235, 0.11);
+    --accent-border: rgba(37, 99, 235, 0.30);
+    --accent-fg: #ffffff;
+    --spot-color: rgba(37, 99, 235, 0.10);
+    --spot-color-2: rgba(56, 189, 248, 0.09);
+    --ambient-1: rgba(37, 99, 235, 0.16);
+    --ambient-2: rgba(56, 189, 248, 0.14);
+    --hero-scrim: linear-gradient(108deg, rgba(4, 14, 34, 0.86) 0%, rgba(7, 24, 54, 0.48) 56%, rgba(5, 18, 42, 0.72) 100%);
+    --shadow-card: 0 1px 2px rgba(15, 42, 88, 0.04), 0 14px 36px -12px rgba(29, 78, 216, 0.10);
+    --shadow-card-hover: 0 6px 14px rgba(15, 42, 88, 0.06), 0 22px 48px -14px rgba(37, 99, 235, 0.16);
+  }
+  .dark[data-preset="balance"] {
+    --surface-rgb: 10, 20, 40;
+    --subtle-rgb: 17, 31, 58;
+    --tint-surface-rgb: 13, 28, 56;
+    --bg-canvas: #040914;
+    --canvas-mesh:
+      radial-gradient(62% 50% at 86% 6%, rgba(56, 189, 248, 0.16) 0%, transparent 66%),
+      radial-gradient(54% 46% at 8% 22%, rgba(37, 99, 235, 0.18) 0%, transparent 70%),
+      radial-gradient(48% 42% at 60% 94%, rgba(14, 165, 233, 0.11) 0%, transparent 72%);
+    --border-hairline: rgba(148, 197, 255, 0.12);
+    --border-strong: rgba(96, 165, 250, 0.28);
+    --specular-top: rgba(186, 230, 253, 0.19);
+    --specular-bottom: rgba(37, 99, 235, 0.07);
+    --surface-edge-glow: rgba(56, 189, 248, 0.12);
+    --accent: #3b82f6;
+    --accent-hover: #60a5fa;
+    --accent-soft: rgba(59, 130, 246, 0.20);
+    --accent-border: rgba(96, 165, 250, 0.38);
+    --accent-fg: #ffffff;
+    --spot-color: rgba(59, 130, 246, 0.18);
+    --spot-color-2: rgba(56, 189, 248, 0.14);
+    --ambient-1: rgba(59, 130, 246, 0.20);
+    --ambient-2: rgba(14, 165, 233, 0.15);
+    --hero-scrim: linear-gradient(108deg, rgba(3, 10, 24, 0.88) 0%, rgba(5, 18, 42, 0.44) 55%, rgba(4, 13, 30, 0.72) 100%);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.48), 0 18px 40px -12px rgba(8, 30, 72, 0.42);
+    --shadow-card-hover: 0 8px 18px rgba(0, 0, 0, 0.52), 0 26px 56px -14px rgba(37, 99, 235, 0.26);
+  }
+
+  /* ==================== THEME 2: STILL (Hinoki Cedar & Jade Mist · Fraunces Serif) ==================== */
+  [data-preset="still"] {
+    --font-display: 'Fraunces', Georgia, serif;
+    --display-tracking: -0.018em;
+    --display-font-settings: "SOFT" 95, "WONK" 0;
+    --surface-rgb: 251, 254, 252;
+    --subtle-rgb: 230, 242, 237;
+    --tint-surface-rgb: 226, 243, 237;
+    --bg-canvas: #ebf4f0;
+    --canvas-mesh:
+      radial-gradient(64% 52% at 86% 6%, rgba(45, 212, 191, 0.18) 0%, transparent 68%),
+      radial-gradient(58% 48% at 12% 20%, rgba(15, 118, 110, 0.13) 0%, transparent 68%),
+      radial-gradient(50% 42% at 54% 96%, rgba(167, 243, 208, 0.26) 0%, transparent 72%);
+    --border-hairline: rgba(12, 58, 52, 0.09);
+    --border-strong: rgba(15, 118, 110, 0.24);
+    --specular-top: rgba(255, 255, 255, 0.96);
+    --specular-bottom: rgba(153, 246, 228, 0.36);
+    --surface-edge-glow: rgba(45, 212, 191, 0.14);
+    --accent: #0f766e;
+    --accent-hover: #115e59;
+    --accent-soft: rgba(15, 118, 110, 0.11);
+    --accent-border: rgba(15, 118, 110, 0.30);
+    --accent-fg: #ffffff;
+    --spot-color: rgba(15, 118, 110, 0.10);
+    --spot-color-2: rgba(45, 212, 191, 0.09);
+    --ambient-1: rgba(15, 118, 110, 0.16);
+    --ambient-2: rgba(20, 184, 166, 0.13);
+    --hero-scrim: linear-gradient(108deg, rgba(3, 20, 18, 0.86) 0%, rgba(5, 32, 28, 0.48) 56%, rgba(4, 24, 22, 0.72) 100%);
+    --shadow-card: 0 1px 2px rgba(10, 52, 46, 0.035), 0 14px 36px -12px rgba(15, 118, 110, 0.10);
+    --shadow-card-hover: 0 6px 14px rgba(10, 52, 46, 0.055), 0 22px 48px -14px rgba(15, 118, 110, 0.15);
+  }
+  .dark[data-preset="still"] {
+    --surface-rgb: 8, 25, 23;
+    --subtle-rgb: 14, 37, 34;
+    --tint-surface-rgb: 10, 34, 31;
+    --bg-canvas: #030e0c;
+    --canvas-mesh:
+      radial-gradient(62% 52% at 86% 6%, rgba(45, 212, 191, 0.15) 0%, transparent 66%),
+      radial-gradient(54% 48% at 10% 24%, rgba(15, 118, 110, 0.20) 0%, transparent 70%),
+      radial-gradient(48% 42% at 62% 94%, rgba(16, 185, 129, 0.10) 0%, transparent 72%);
+    --border-hairline: rgba(153, 246, 228, 0.11);
+    --border-strong: rgba(45, 212, 191, 0.28);
+    --specular-top: rgba(153, 246, 228, 0.18);
+    --specular-bottom: rgba(15, 118, 110, 0.08);
+    --surface-edge-glow: rgba(45, 212, 191, 0.11);
+    --accent: #2dd4bf;
+    --accent-hover: #5eead4;
+    --accent-soft: rgba(45, 212, 191, 0.18);
+    --accent-border: rgba(45, 212, 191, 0.36);
+    --accent-fg: #042f2e;
+    --spot-color: rgba(45, 212, 191, 0.17);
+    --spot-color-2: rgba(16, 185, 129, 0.12);
+    --ambient-1: rgba(20, 184, 166, 0.19);
+    --ambient-2: rgba(15, 118, 110, 0.15);
+    --hero-scrim: linear-gradient(108deg, rgba(2, 16, 14, 0.88) 0%, rgba(4, 28, 24, 0.44) 55%, rgba(3, 20, 18, 0.74) 100%);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.46), 0 18px 40px -12px rgba(4, 38, 34, 0.45);
+    --shadow-card-hover: 0 8px 18px rgba(0, 0, 0, 0.52), 0 26px 56px -14px rgba(20, 184, 166, 0.22);
+  }
+
+  /* ==================== THEME 3: ASCEND (Travertine & Champagne Bronze · Outfit) ==================== */
+  [data-preset="ascend"] {
+    --font-display: 'Outfit', -apple-system, BlinkMacSystemFont, sans-serif;
+    --display-tracking: -0.028em;
+    --display-font-settings: normal;
+    --surface-rgb: 255, 252, 246;
+    --subtle-rgb: 245, 236, 221;
+    --tint-surface-rgb: 253, 243, 223;
+    --bg-canvas: #f7f0e3;
+    --canvas-mesh:
+      radial-gradient(66% 52% at 90% 4%, rgba(251, 191, 36, 0.26) 0%, transparent 66%),
+      radial-gradient(54% 46% at 10% 18%, rgba(217, 119, 6, 0.14) 0%, transparent 68%),
+      radial-gradient(52% 46% at 56% 96%, rgba(245, 158, 11, 0.11) 0%, transparent 72%);
+    --border-hairline: rgba(120, 53, 15, 0.10);
+    --border-strong: rgba(180, 83, 9, 0.26);
+    --specular-top: rgba(255, 253, 246, 0.98);
+    --specular-bottom: rgba(253, 230, 138, 0.42);
+    --surface-edge-glow: rgba(245, 158, 11, 0.18);
+    --accent: #b45309;
+    --accent-hover: #92400e;
+    --accent-soft: rgba(180, 83, 9, 0.11);
+    --accent-border: rgba(180, 83, 9, 0.30);
+    --accent-fg: #ffffff;
+    --spot-color: rgba(217, 119, 6, 0.12);
+    --spot-color-2: rgba(251, 191, 36, 0.11);
+    --ambient-1: rgba(217, 119, 6, 0.17);
+    --ambient-2: rgba(245, 158, 11, 0.14);
+    --hero-scrim: linear-gradient(108deg, rgba(24, 11, 3, 0.87) 0%, rgba(36, 17, 5, 0.46) 56%, rgba(26, 13, 4, 0.72) 100%);
+    --shadow-card: 0 1px 2px rgba(92, 42, 8, 0.045), 0 14px 36px -12px rgba(180, 83, 9, 0.12);
+    --shadow-card-hover: 0 6px 14px rgba(92, 42, 8, 0.065), 0 22px 48px -14px rgba(180, 83, 9, 0.18);
+  }
+  .dark[data-preset="ascend"] {
+    --surface-rgb: 24, 16, 10;
+    --subtle-rgb: 38, 26, 15;
+    --tint-surface-rgb: 34, 23, 12;
+    --bg-canvas: #0b0704;
+    --canvas-mesh:
+      radial-gradient(64% 52% at 88% 5%, rgba(245, 158, 11, 0.18) 0%, transparent 66%),
+      radial-gradient(54% 48% at 10% 24%, rgba(180, 83, 9, 0.19) 0%, transparent 70%),
+      radial-gradient(48% 42% at 58% 95%, rgba(217, 119, 6, 0.11) 0%, transparent 72%);
+    --border-hairline: rgba(253, 224, 171, 0.12);
+    --border-strong: rgba(251, 191, 36, 0.30);
+    --specular-top: rgba(253, 230, 138, 0.18);
+    --specular-bottom: rgba(180, 83, 9, 0.08);
+    --surface-edge-glow: rgba(245, 158, 11, 0.13);
+    --accent: #f59e0b;
+    --accent-hover: #fbbf24;
+    --accent-soft: rgba(245, 158, 11, 0.18);
+    --accent-border: rgba(251, 191, 36, 0.38);
+    --accent-fg: #1c1003;
+    --spot-color: rgba(245, 158, 11, 0.18);
+    --spot-color-2: rgba(251, 191, 36, 0.14);
+    --ambient-1: rgba(245, 158, 11, 0.19);
+    --ambient-2: rgba(180, 83, 9, 0.14);
+    --hero-scrim: linear-gradient(108deg, rgba(18, 8, 2, 0.89) 0%, rgba(28, 14, 4, 0.44) 55%, rgba(20, 10, 3, 0.72) 100%);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.50), 0 18px 40px -12px rgba(68, 28, 4, 0.42);
+    --shadow-card-hover: 0 8px 18px rgba(0, 0, 0, 0.55), 0 26px 56px -14px rgba(217, 119, 6, 0.24);
+  }
+
+  /* ==================== THEME 4: NOIR (Obsidian Titanium & Iris · Bricolage Grotesque) ==================== */
+  [data-preset="noir"] {
+    --font-display: 'Bricolage Grotesque', -apple-system, BlinkMacSystemFont, sans-serif;
+    --display-tracking: -0.024em;
+    --display-font-settings: normal;
+    --surface-rgb: 252, 251, 255;
+    --subtle-rgb: 238, 234, 249;
+    --tint-surface-rgb: 239, 233, 255;
+    --bg-canvas: #f2eefb;
+    --canvas-mesh:
+      radial-gradient(64% 52% at 88% 4%, rgba(167, 139, 250, 0.25) 0%, transparent 66%),
+      radial-gradient(54% 46% at 10% 18%, rgba(109, 40, 217, 0.13) 0%, transparent 68%),
+      radial-gradient(50% 44% at 58% 96%, rgba(139, 92, 246, 0.10) 0%, transparent 72%);
+    --border-hairline: rgba(59, 24, 110, 0.09);
+    --border-strong: rgba(109, 40, 217, 0.26);
+    --specular-top: rgba(255, 255, 255, 0.98);
+    --specular-bottom: rgba(221, 214, 254, 0.45);
+    --surface-edge-glow: rgba(139, 92, 246, 0.16);
+    --accent: #6d28d9;
+    --accent-hover: #5b21b6;
+    --accent-soft: rgba(109, 40, 217, 0.11);
+    --accent-border: rgba(109, 40, 217, 0.30);
+    --accent-fg: #ffffff;
+    --spot-color: rgba(109, 40, 217, 0.11);
+    --spot-color-2: rgba(167, 139, 250, 0.10);
+    --ambient-1: rgba(109, 40, 217, 0.16);
+    --ambient-2: rgba(139, 92, 246, 0.13);
+    --hero-scrim: linear-gradient(108deg, rgba(6, 4, 14, 0.88) 0%, rgba(18, 10, 36, 0.48) 56%, rgba(10, 6, 22, 0.74) 100%);
+    --shadow-card: 0 1px 2px rgba(46, 16, 101, 0.045), 0 14px 36px -12px rgba(109, 40, 217, 0.12);
+    --shadow-card-hover: 0 6px 14px rgba(46, 16, 101, 0.065), 0 22px 48px -14px rgba(109, 40, 217, 0.18);
+  }
+  .dark[data-preset="noir"] {
+    --surface-rgb: 14, 11, 26;
+    --subtle-rgb: 24, 19, 42;
+    --tint-surface-rgb: 22, 16, 42;
+    --bg-canvas: #05040b;
+    --canvas-mesh:
+      radial-gradient(64% 52% at 88% 5%, rgba(144, 97, 249, 0.20) 0%, transparent 66%),
+      radial-gradient(54% 48% at 10% 24%, rgba(91, 33, 182, 0.22) 0%, transparent 70%),
+      radial-gradient(48% 42% at 58% 94%, rgba(167, 139, 250, 0.12) 0%, transparent 72%);
+    --border-hairline: rgba(216, 180, 254, 0.12);
+    --border-strong: rgba(167, 139, 250, 0.30);
+    --specular-top: rgba(221, 214, 254, 0.19);
+    --specular-bottom: rgba(109, 40, 217, 0.09);
+    --surface-edge-glow: rgba(167, 139, 250, 0.14);
+    --accent: #9061f9;
+    --accent-hover: #a78bfa;
+    --accent-soft: rgba(144, 97, 249, 0.20);
+    --accent-border: rgba(167, 139, 250, 0.38);
+    --accent-fg: #ffffff;
+    --spot-color: rgba(144, 97, 249, 0.20);
+    --spot-color-2: rgba(196, 181, 253, 0.14);
+    --ambient-1: rgba(139, 92, 246, 0.22);
+    --ambient-2: rgba(109, 40, 217, 0.16);
+    --hero-scrim: linear-gradient(108deg, rgba(4, 3, 10, 0.89) 0%, rgba(14, 8, 28, 0.44) 55%, rgba(8, 5, 18, 0.72) 100%);
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.52), 0 18px 42px -12px rgba(46, 16, 101, 0.46);
+    --shadow-card-hover: 0 8px 18px rgba(0, 0, 0, 0.58), 0 26px 58px -14px rgba(139, 92, 246, 0.28);
+  }
+
+  /* ==================== TRUE OLED PURE BLACK (Flagship AMOLED Mode) ==================== */
+  .dark[data-oled="true"] {
+    --bg-canvas: #000000;
+    --canvas-mesh: none;
+    --surface-rgb: 10, 10, 12;
+    --subtle-rgb: 19, 19, 23;
+    --bg-surface-solid: #0a0a0d;
+    --bg-elevated: rgba(16, 16, 20, 0.92);
+    --border-hairline: rgba(255, 255, 255, 0.12);
+    --border-strong: rgba(255, 255, 255, 0.24);
+    --specular-top: rgba(255, 255, 255, 0.16);
+    --surface-edge-glow: transparent;
+    --shadow-card: 0 0 0 0 transparent;
+  }
+
+  /* ==================== SURFACE MATERIAL FINISHES ==================== */
+  [data-glass="liquid"] {
+    --bg-surface: rgba(var(--surface-rgb), calc(var(--glass-depth, 0.78) * 0.92));
+    --bg-subtle: rgba(var(--subtle-rgb), calc(var(--glass-depth, 0.78) * 0.88));
+    --glass-blur: calc(14px + var(--glass-depth, 0.78) * 18px);
+    --glass-saturate: 190%;
+  }
+
+  [data-glass="tinted"] {
+    --bg-surface: rgba(var(--tint-surface-rgb), calc(0.55 + var(--glass-depth, 0.78) * 0.34));
+    --bg-subtle: rgba(var(--tint-surface-rgb), calc(0.45 + var(--glass-depth, 0.78) * 0.28));
+    --glass-blur: calc(10px + var(--glass-depth, 0.78) * 16px);
+    --glass-saturate: 165%;
+  }
+
+  [data-glass="solid"] {
+    --bg-surface: var(--bg-surface-solid);
+    --bg-subtle: rgb(var(--subtle-rgb));
+    --glass-blur: 0px;
+    --glass-saturate: 100%;
+    --specular-top: transparent;
+    --specular-bottom: transparent;
+    --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+  .dark[data-glass="solid"] {
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Density Controller */
+  [data-density="compact"] {
+    --card-pad: 0.95rem;
+    --section-gap: 1rem;
+    --row-min-h: 2.5rem;
+  }
+
+  /* Minimal Appearance Mode (Zero ambient drift, flat clean hairline) */
+  [data-minimal="true"] {
+    --bg-surface: var(--bg-surface-solid);
+    --canvas-mesh: none;
+    --glass-blur: 0px;
+    --glass-saturate: 100%;
+    --shadow-card: none;
+    --shadow-card-hover: none;
+    --shadow-float: 0 8px 24px rgba(15, 23, 42, 0.12);
+    --spot-color: transparent;
+    --spot-color-2: transparent;
+    --surface-edge-glow: transparent;
+    --ambient-1: transparent;
+    --ambient-2: transparent;
+    --specular-top: transparent;
+    --specular-bottom: transparent;
+  }
+
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 320ms cubic-bezier(0.16, 1, 0.3, 1), color 220ms ease;
+  }
+
+  body {
+    background-image: var(--canvas-mesh, none);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+    letter-spacing: var(--display-tracking, -0.02em);
+    font-variation-settings: var(--display-font-settings, normal);
+    text-wrap: balance;
+  }
+
+  .dark body {
+    letter-spacing: 0.008em;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ==================== FLAGSHIP LIQUID GLASS SURFACE ==================== */
+.livoxy-surface {
+  background-color: var(--bg-surface);
+  backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(var(--glass-saturate));
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-card);
+  box-shadow:
+    inset 0 1px 0 var(--specular-top),
+    inset 0 -1px 0 var(--specular-bottom),
+    inset 0 0 0 0.5px var(--surface-edge-glow, transparent),
+    var(--shadow-card);
+  transition:
+    background-color 260ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 240ms cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 200ms ease,
+    border-radius 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.livoxy-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-control);
+}
+
+/* Pointer-Reactive Chromatic Prism Sheen (GPU CSS Variables — Zero React Re-Renders) */
+.livoxy-luminous {
+  position: relative;
+  overflow: hidden;
+}
+
+.livoxy-luminous::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.28s ease;
+  background:
+    radial-gradient(
+      360px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+      var(--spot-color),
+      transparent 62%
+    ),
+    radial-gradient(
+      520px circle at calc(var(--spot-x, 50%) + 40px) calc(var(--spot-y, 50%) - 30px),
+      var(--spot-color-2, transparent),
+      transparent 72%
+    );
+  z-index: 0;
+}
+
+.livoxy-luminous:hover::before {
+  opacity: 1;
+}
+
+.livoxy-luminous:hover {
+  box-shadow:
+    inset 0 1px 0 var(--specular-top),
+    inset 0 -1px 0 var(--specular-bottom),
+    inset 0 0 0 0.5px var(--accent-border),
+    var(--shadow-card-hover);
+  border-color: var(--border-strong);
+}
+
+.livoxy-luminous > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Flagship Liquid Glass floating sheet (Control Center, Now Bar, Drawers) */
+.livoxy-glass-float {
+  background-color: rgba(var(--surface-rgb), 0.84);
+  backdrop-filter: blur(36px) saturate(210%);
+  -webkit-backdrop-filter: blur(36px) saturate(210%);
+  border: 1px solid var(--border-strong);
+  box-shadow:
+    inset 0 1px 0 var(--specular-top),
+    inset 0 -1px 0 var(--specular-bottom),
+    var(--shadow-float);
+}
+
+/* Density-aware padding helper */
+.livoxy-card-pad {
+  padding: var(--card-pad);
+}
+
+/* Theme-Specific GPU Kinetic Atmospheres (Compositor-Only transform & opacity) */
+@keyframes livoxyDriftA {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+    opacity: 0.88;
+  }
+  50% {
+    transform: translate3d(38px, -22px, 0) scale(1.09);
+    opacity: 1;
+  }
+}
+
+@keyframes livoxyDriftB {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) scale(1);
+    opacity: 0.74;
+  }
+  50% {
+    transform: translate3d(-32px, 26px, 0) scale(1.07);
+    opacity: 0.96;
+  }
+}
+
+@keyframes livoxyOrbitSlow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes livoxyRipple {
+  0% {
+    transform: scale(0.86);
+    opacity: 0.44;
+  }
+  50% {
+    transform: scale(1.13);
+    opacity: 0.16;
+  }
+  100% {
+    transform: scale(0.86);
+    opacity: 0.44;
+  }
+}
+
+@keyframes livoxySunSweep {
+  0%, 100% {
+    transform: translate3d(-4%, -2%, 0) rotate(-14deg);
+    opacity: 0.56;
+  }
+  50% {
+    transform: translate3d(6%, 3%, 0) rotate(-10deg);
+    opacity: 0.9;
+  }
+}
+
+@keyframes livoxyEqBar {
+  0%, 100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.livoxy-ambient-a {
+  animation: livoxyDriftA 18s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.livoxy-ambient-b {
+  animation: livoxyDriftB 24s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.livoxy-orbit-ring {
+  animation: livoxyOrbitSlow 52s linear infinite;
+  will-change: transform;
+}
+
+.livoxy-ripple-ring {
+  animation: livoxyRipple 14s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.livoxy-sun-beam {
+  animation: livoxySunSweep 20s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.livoxy-eq-bar {
+  transform-origin: bottom;
+  animation: livoxyEqBar 0.9s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .livoxy-ambient-a,
+  .livoxy-ambient-b,
+  .livoxy-orbit-ring,
+  .livoxy-ripple-ring,
+  .livoxy-sun-beam,
+  .livoxy-eq-bar {
+    animation: none !important;
+  }
+}
+
+/* Refined scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+/* Smooth horizontal touch carousels without visible scrollbars */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Modern phone safe-area insets for bottom thumb docks */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
